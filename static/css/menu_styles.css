@@ -1,0 +1,103 @@
+/* Reset the section widths that were restricted by styles.css */
+main > section:first-child,
+main > section:last-child {
+    width: 100%;
+    margin-top: 0;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    text-align: center;
+    align-items: center;
+}
+
+/* Season Dropdown Menu */
+.dropdown-section {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#season-select {
+    background-color: #fff8ee;
+    border-radius: 10px;
+    padding: 6px 10px;
+    border: 1px solid #e4b48c;
+    font-size: 16px;
+}
+
+/* Force exact rows of 3 items */
+.tiles-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    margin-top: 15px;
+}
+
+/* Individual Ice Cream Tiles */
+.tile {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+}
+
+.tile img {
+    border-radius: 12px;
+    margin-bottom: 10px;
+    object-fit: cover;
+    width: 120px;
+}
+
+.tile h3 {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+.description, .price-range, .dietary, .price {
+    font-size: 0.9em;
+    margin: 8px 0;
+}
+
+/* Hyperlink to Customize Order */
+.customize-link {
+    display: inline-block;
+    background-color: #f28c8c;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.customize-link:hover {
+    cursor: pointer;
+}
+
+/* Add / Remove Buttons for Specials */
+.btn-add {
+    background-color: #ffb6c1; /* Soft pink */
+    color: #4a1f1f;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    margin: 5px;
+}
+
+.btn-remove {
+    background-color: #8b0000; /* Darker red */
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    margin: 5px;
+}
+
+.btn-add:hover, .btn-remove:hover {
+    cursor: pointer;
+}

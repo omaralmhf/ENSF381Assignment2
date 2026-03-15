@@ -1,0 +1,465 @@
+/* Header */
+header {
+    background-color: #f9e2c8;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e4b48c;
+}
+
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header img {
+    height: 48px;
+    width: auto;
+}
+
+html, body {
+    height: 100%;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #fff3e0;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #e4b48c;
+}
+nav a {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 18px;
+    background-color: #f28c8c;
+    color: #4a1f1f;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 20px;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.05);
+    position: relative;
+}
+nav a:hover {
+    cursor: pointer;
+}
+nav a + a::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 20px;
+    background-color: #e4b48c;
+    border-radius: 1px;
+}
+
+/* Main Content */
+main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    flex: 1 0 auto;
+
+}
+
+section {
+    width: 100%;
+    background-color: #fff8ee;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    padding: 22px 28px;
+}
+
+main > section:first-child {
+    width: 70%;
+    margin-top: 20px;
+    padding-top: 50px;
+    padding-bottom: 30px;
+
+}
+
+main > section:last-child {
+    width: 220px;
+    text-align: left;
+    align-self: center;
+    padding: 16px 18px;
+    margin-top: 16px;
+    padding-top: 50px;
+    padding-bottom: 30px;
+
+}
+
+
+main h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+main ul {
+    margin: 8px 0 0 18px;
+}
+
+@media (max-width: 760px) {
+    header {
+        padding: 12px 16px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    nav .container {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    main > section:first-child {
+        width: 100%;
+    }
+
+    main > section:last-child {
+        width: 80%;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #f9e2c8;
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #e4b48c;
+    flex-shrink: 0; 
+    width: 100%; 
+}
+
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .container {
+    justify-content: center;
+}
+
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.login-page section {
+    margin-bottom: 70px;
+}
+
+.login-page form {
+    text-align: center;
+    align-items: center;
+}
+
+.login-page form label {
+    align-items: center;
+}
+
+.login-page form input[type="text"],
+.login-page form input[type="password"] {
+    background-color: #fff8ee;
+}
+
+.login-page form button {
+    background-color: #f28c8c;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+
+/* Season Dropdown Menu */
+.menu-page .dropdown-section {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.menu-page #season-select {
+    background-color: #fff8ee;
+    border-radius: 10px;
+    padding: 6px 10px;
+    border: 1px solid #e4b48c;
+    font-size: 16px;
+}
+
+.menu-page .tiles-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    margin-top: 15px;
+}
+
+/* Individual Ice Cream Tiles */
+.menu-page .tile {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.menu-page .tile:hover {
+    background-color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.menu-page .tile img {
+    border-radius: 12px;
+    margin-bottom: 10px;
+    object-fit: cover;
+    width: 120px;
+}
+
+.menu-page .tile h3 {
+    font-size: 1.1em;
+    margin: 10px 0;
+}
+
+.menu-page .description, .menu-page .price-range, .menu-page .dietary, .menu-page .price {
+    font-size: 0.9em;
+    margin: 8px 0;
+}
+
+/* Hyperlink to Customize Order */
+.menu-page .customize-link {
+    display: inline-block;
+    background-color: #f28c8c;
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.menu-page .customize-link:hover {
+    cursor: pointer;
+}
+
+/* Add Remove Buttons for Specials */
+.menu-page .btn-add {
+    background-color: #ffb6c1; 
+    color: #4a1f1f;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    margin: 5px;
+}
+
+.menu-page .btn-remove {
+    background-color: #8b0000; 
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    margin: 5px;
+}
+
+.menu-page .btn-add:hover, .menu-page .btn-remove:hover {
+    cursor: pointer;
+}
+
+/*Cart Section*/
+.menu-page .cart-section {
+    width: 100%;
+    background-color: #fff8ee;
+    border-radius: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    padding: 22px 28px;
+    margin-top: 10px;
+}
+
+.menu-page .cart-section h2 {
+    margin-top: 0;
+    text-align: left;
+}
+
+.cart-empty-msg {
+    color: #888;
+    font-style: italic;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid #e4b48c;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background-color: #fff;
+}
+
+.cart-item-name {
+    font-weight: bold;
+    color: #4a1f1f;
+}
+
+.cart-item-total {
+    color: #4a1f1f;
+    font-weight: bold;
+}
+
+
+/* Customize Order Page */
+/* Banner image */
+.customize-page .banner-img {
+    width: 100%;
+    max-width: 700px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+/* Form layout */
+.customize-page form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.customize-page form section {
+    width: 60%;
+    text-align: center;
+}
+
+.customize-page form section label {
+    display: block;
+    margin: 6px 0;
+}
+
+/* Submit Selection buttons */
+.customize-page form section button {
+    background-color: #f28c8c;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* Finish Order button */
+.customize-page .finish-btn-wrapper {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.customize-page .finish-btn {
+    background-color: #f28c8c;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 10px 24px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Order Timer*/
+#order-timer {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 18px;
+    color: #4a1f1f;
+}
+
+#order-timer.urgent {
+    color: #cc0000;
+}
+
+/*Total Price Display*/
+#total-price-display {
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: #4a1f1f;
+    margin-bottom: 6px;
+}
+
+
+/* Order Summary Table */
+.order-page table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    margin: 20px auto;
+    background-color: #fff8ee;
+    text-align: left;
+}
+
+.order-page table th,
+.order-page table td {
+    border: 1px solid black;
+    padding: 10px 15px;
+}
+
+.order-page table th {
+    background-color: #f9e2c8;
+    font-weight: bold;
+}
+
+/* Buttons */
+.order-page .summary-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+.order-page .btn-pink {
+    background-color: #f28c8c;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 8px 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}

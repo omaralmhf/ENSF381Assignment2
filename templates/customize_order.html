@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Order - Sweet Scoop Ice Cream</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+</head>
+<body>
+    <header>
+        <img src="../static/img/logo.jpeg" alt="Ice Cream Logo">
+        <h1>Sweet Scoop Ice Cream</h1>
+    </header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="menu_view.html">Menu</a>
+    </nav>
+    <main class="customize-page">
+        <img src="../static/img/Picture1.webp" alt="Ice Cream Banner" class="banner-img">
+
+        <p id="order-timer">Order Time Left: 10:00</p>
+
+        <form id="customize-form">
+
+            <section>
+                <h2>Vanilla Dream</h2>
+                <p>Choose Type:</p>
+                <label>
+                    <input type="radio" name="vanilla-type" value="cup"> Cup
+                </label><br>
+                <label>
+                    <input type="radio" name="vanilla-type" value="cone"> Cone
+                </label><br><br>
+            </section>
+
+            <section>
+                <h2>Chocolate Bliss</h2>
+                <p>Select toppings:</p>
+                <label>
+                    <input type="checkbox" class="topping-check" name="topping" value="sprinkles"> Sprinkles
+                </label><br>
+                <label>
+                    <input type="checkbox" class="topping-check" name="topping" value="chocolate-chips"> Chocolate Chips
+                </label><br>
+                <label>
+                    <input type="checkbox" class="topping-check" name="topping" value="whipped-cream"> Whipped Cream
+                </label><br><br>
+            </section>
+
+            <p id="total-price-display">Total Price: $6.00</p>
+
+            <div class="finish-btn-wrapper">
+                <button type="button" class="finish-btn" id="submit-order-btn">Submit Order</button>
+            </div>
+
+        </form>
+    </main>
+    <footer>
+        <p>&copy; 2026 Sweet Scoop Ice Cream</p>
+    </footer>
+
+    <script>
+        let secondsRemaining = 600; //
+        const timerEl = document.getElementById('order-timer');
+
+        function formatTime(secs) {
+            const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+            const ss = String(secs % 60).padStart(2, '0');
+            return `${mm}:${ss}`;
+        }
+
+        function tickTimer() {
+            secondsRemaining -= 1;
+            timerEl.textContent = `Order Time Left: ${formatTime(secondsRemaining)}`;
+
+            if (secondsRemaining <= 60) {
+                timerEl.classList.add('urgent');
+            }
+
+            if (secondsRemaining <= 0) {
+                clearInterval(timerInterval);
+                window.location.href = 'order_summary.html';
+            }
+        }
+
+        const timerInterval = setInterval(tickTimer, 1000);
+
+        const BASE_PRICE    = 6.00;
+        const TOPPING_PRICE = 1.50;
+        const totalPriceEl  = document.getElementById('total-price-display');
+        const toppingChecks = document.querySelectorAll('.topping-check');
+
+        function updatePrice() {
+            let total = BASE_PRICE;
+            toppingChecks.forEach(cb => {
+                if (cb.checked) total += TOPPING_PRICE;
+            });
+            totalPriceEl.textContent = `Total Price: $${total.toFixed(2)}`;
+        }
+
+        toppingChecks.forEach(cb => cb.addEventListener('change', updatePrice));
+
+        document.getElementById('submit-order-btn').addEventListener('click', () => {
+            const radioSelected = document.querySelector('input[name="vanilla-type"]:checked');
+            if (!radioSelected) {
+                alert('Please select a base flavor (Cup or Cone) before submitting.');
+                return;
+            }
+
+            const anyTopping = Array.from(toppingChecks).some(cb => cb.checked);
+            if (!anyTopping) {
+                alert('Please select at least one topping before submitting.');
+                return;
+            }
+
+            clearInterval(timerInterval);
+            window.location.href = 'order_summary.html';
+        });
+    </script>
+</body>
+</html>
